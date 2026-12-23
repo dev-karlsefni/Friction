@@ -97,7 +97,7 @@ func TestRun(t *testing.T) {
 			}
 
 			for _, want := range c.contains {
-				
+
 				if !strings.Contains(out.String(), want) {
 					t.Errorf("stdout missing %q\noutput:\n%s", want, out.String())
 				}
