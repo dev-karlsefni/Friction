@@ -36,10 +36,15 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 
+	if *n < 0 {
+		fmt.Fprintln(stderr, "Usage: N must be a positive number.")
+		return 2
+	}
+
 	dir := fs.Arg(0)
 
 	if dir == "" {
-		fmt.Fprintln(stderr, "Usage: Friction [-n N] <dir>")
+		fmt.Fprintln(stderr, "Usage: friction [-n N] <dir>")
 		return 2
 	}
 

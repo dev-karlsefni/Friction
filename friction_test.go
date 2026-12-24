@@ -85,7 +85,10 @@ func TestRun(t *testing.T) {
 	}{
 		{"missing path", []string{`C:\I\Love\You`}, nil, nil, 1},
 		{"not a directory", []string{testFile}, nil, nil, 1},
+		{"negative number", []string{"-n", "-1", tempdir}, nil, nil, 2},
 		{"all working", []string{"-n", "2", tempdir}, []string{"aa.txt", "bb.txt"}, []string{"cc.txt"}, 0},
+		{"zero n", []string{"-n", "0", tempdir}, nil, []string{"aa.txt", "bb.txt", "cc.txt"}, 0},
+		{"n bigger than count", []string{"-n", "99", tempdir}, []string{"aa.txt", "bb.txt", "cc.txt"}, nil, 0},
 	}
 
 	for _, c := range cases {
