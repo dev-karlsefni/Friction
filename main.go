@@ -37,7 +37,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 
 	if *n < 0 {
-		fmt.Fprintln(stderr, "Usage: N must be a positive number.")
+		fmt.Fprintf(stderr, "Friction: -n must be 0 or greater.\n")
 		return 2
 	}
 
